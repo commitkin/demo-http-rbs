@@ -1,0 +1,3 @@
+task :test do
+  exec RbConfig.ruby, "demo/type_check_test.rb"
+end
