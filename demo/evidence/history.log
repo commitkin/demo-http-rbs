@@ -1,0 +1,576 @@
+Historical investigation on aarch64 Linux, Ruby 3.4.8. Independent from the x86-64 App comparison.
+Source builds here retain upstream .github files. The demo omits them.
+Repeated worker signature lines omitted. The trailing number is the exit status.
+
+=== Inside ruby/rbs #2987 / HTTP.rb af92836, timeout file only ===
+RBS 6e2f753
+c34a0f8913fcd2d83d71d1f51af67537c661e54775b54f6795f61683336ec837  /opt/6e2f753/cache/rbs-4.1.0.pre.1.gem
+Run options: --seed 34073
+
+# Running:
+
+bundle exec rake steep
+ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [aarch64-linux]
+Steep 2.0.0, RBS 4.1.0.pre.1 from /opt/6e2f753/gems/rbs-4.1.0.pre.1
+/opt/6e2f753/gems/rbs-4.1.0.pre.1/lib/rbs_extension.so
+/opt/6e2f753/gems/rbs-4.1.0.pre.1/lib/rbs.rb
+Non-RBS bundle: 806027608a5eada054c47f9b074f97889662140afd2e60fca292cd8746ae1a86
+# Type checking files:
+
+Parsed /opt/6e2f753/gems/rbs-4.1.0.pre.1/core/array.rbs sha256=a596a458adfe4f6363b3be507a8fcf0e2ba8907beed9b52f40089bcd09e3f18c
+  def sum: (?untyped init) -> untyped
+         | (?untyped init) { (E e) -> untyped } -> untyped
+  def to_h: () -> Hash[untyped, untyped]
+          | [T, S] () { (E) -> [ T, S ] } -> Hash[T, S]
+....
+
+No type error detected. 🍵
+.
+
+Finished in 3.178521s, 0.3146 runs/s, 0.3146 assertions/s.
+
+1 runs, 1 assertions, 0 failures, 0 errors, 0 skips
+exit=0
+
+=== Inside ruby/rbs #2987 / HTTP.rb af92836, timeout file only ===
+RBS 2be5b1d
+4c981cc58ea7afbd090827c1d70e6220c41b2c7e52f22b6bd2f6e461930797dc  /opt/2be5b1d/cache/rbs-4.1.0.pre.1.gem
+Run options: --seed 52438
+
+# Running:
+
+bundle exec rake steep
+ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [aarch64-linux]
+Steep 2.0.0, RBS 4.1.0.pre.1 from /opt/2be5b1d/gems/rbs-4.1.0.pre.1
+/opt/2be5b1d/gems/rbs-4.1.0.pre.1/lib/rbs_extension.so
+/opt/2be5b1d/gems/rbs-4.1.0.pre.1/lib/rbs.rb
+Non-RBS bundle: 806027608a5eada054c47f9b074f97889662140afd2e60fca292cd8746ae1a86
+# Type checking files:
+
+Parsed /opt/2be5b1d/gems/rbs-4.1.0.pre.1/core/array.rbs sha256=7eb7b63b3b2a6b3cc4f08ebab8ea73a78646954ea1e1d48b6bd7badca3bba297
+  def sum: (?untyped init) -> untyped
+         | (?untyped init) { (E e) -> untyped } -> untyped
+  def to_h: () -> Hash[untyped, untyped]
+          | [K, V] () { (E element) -> Hash::_Pair[K, V] } -> Hash[K, V]
+..F.
+
+lib/http/timeout/per_operation.rb:12:41: [warning] Cannot allow block body have type `::Array[::Symbol]` because declared as type `::Hash::_Pair[K(1), V(2)]`
+│   ::Array[::Symbol] <: ::Hash::_Pair[K(1), V(2)]
+│     () -> ::Array[::Symbol] <: () -> [K(1), V(2)]
+│       ::Array[::Symbol] <: [K(1), V(2)]
+│
+│ Diagnostic ID: Ruby::BlockBodyTypeMismatch
+│
+└       KEYS = %i[read write connect].to_h { |k| [k, :"#{k}_timeout"] }.freeze
+                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Detected 1 problem from 1 file
+F
+
+Finished in 2.996097s, 0.3338 runs/s, 0.3338 assertions/s.
+
+  1) Failure:
+HTTPTypeCheckTest#test_timeout_mapping [demo/type_check_test.rb:11]:
+lib/http/timeout/per_operation.rb:12:41: [warning] Cannot allow block body have type `::Array[::Symbol]` because declared as type `::Hash::_Pair[K(1), V(2)]`
+
+
+1 runs, 1 assertions, 1 failures, 0 errors, 0 skips
+exit=1
+
+=== Full lib / HTTP.rb af92836 / RBS 4.0.3 ===
+RBS 4.0.3
+5a7bf70e2628549d9a1f44eae447b2cfe55968a9c60cfff52693a4bdcc020e14  /opt/4.0.3/cache/rbs-4.0.3.gem
+bundle exec rake steep
+ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [aarch64-linux]
+Steep 2.0.0, RBS 4.0.3 from /opt/4.0.3/gems/rbs-4.0.3
+/opt/4.0.3/gems/rbs-4.0.3/lib/rbs_extension.so
+/opt/4.0.3/gems/rbs-4.0.3/lib/rbs.rb
+Non-RBS bundle: 806027608a5eada054c47f9b074f97889662140afd2e60fca292cd8746ae1a86
+# Type checking files:
+
+Parsed /opt/4.0.3/gems/rbs-4.0.3/core/array.rbs sha256=bb39f3b3a0d759c01694a5329d9db682bf52c9ca5e73a3a9adf42bc2efa9ce46
+  def sum: (?untyped init) -> untyped
+         | (?untyped init) { (Elem e) -> untyped } -> untyped
+  def to_h: () -> Hash[untyped, untyped]
+          | [T, S] () { (Elem) -> [ T, S ] } -> Hash[T, S]
+................................................................
+
+No type error detected. 🫖
+0
+
+=== Full lib / HTTP.rb 6430df6 (all six changed files) / RBS 4.0.3 ===
+RBS 4.0.3
+5a7bf70e2628549d9a1f44eae447b2cfe55968a9c60cfff52693a4bdcc020e14  /opt/4.0.3/cache/rbs-4.0.3.gem
+bundle exec rake steep
+ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [aarch64-linux]
+Steep 2.0.0, RBS 4.0.3 from /opt/4.0.3/gems/rbs-4.0.3
+/opt/4.0.3/gems/rbs-4.0.3/lib/rbs_extension.so
+/opt/4.0.3/gems/rbs-4.0.3/lib/rbs.rb
+Non-RBS bundle: 806027608a5eada054c47f9b074f97889662140afd2e60fca292cd8746ae1a86
+# Type checking files:
+
+Parsed /opt/4.0.3/gems/rbs-4.0.3/core/array.rbs sha256=bb39f3b3a0d759c01694a5329d9db682bf52c9ca5e73a3a9adf42bc2efa9ce46
+  def sum: (?untyped init) -> untyped
+         | (?untyped init) { (Elem e) -> untyped } -> untyped
+  def to_h: () -> Hash[untyped, untyped]
+          | [T, S] () { (Elem) -> [ T, S ] } -> Hash[T, S]
+.................F.F...............F.F..........................
+
+lib/http/options.rb:64:14: [warning] Empty kwargs doesn't have type annotation
+│ Diagnostic ID: Ruby::UnannotatedEmptyCollection
+│
+└         super(**(options || kwargs))
+                ~~~~~~~~~~~~~~~~~~~~~
+
+lib/http/options.rb:184:89: [warning] Redundant ignore comment
+│ Diagnostic ID: Ruby::RedundantIgnoreComment
+│
+└       self.class.defined_options.to_h { |opt_name| [opt_name, public_send(opt_name)] } # steep:ignore
+                                                                                           ~~~~~~~~~~~~
+
+lib/http/form_data/composite_io.rb:57:37: [warning] Redundant ignore comment
+│ Diagnostic ID: Ruby::RedundantIgnoreComment
+│
+└         @size ||= @ios.sum(&:size) # steep:ignore
+                                       ~~~~~~~~~~~~
+
+lib/http/headers.rb:187:39: [warning] Redundant ignore comment
+│ Diagnostic ID: Ruby::RedundantIgnoreComment
+│
+└       keys.to_h { |k| [k, self[k]] } # steep:ignore
+                                         ~~~~~~~~~~~~
+
+lib/http/headers.rb:203:93: [warning] Redundant ignore comment
+│ Diagnostic ID: Ruby::RedundantIgnoreComment
+│
+└       hash = @pile.map { |_, k, _| k }.to_h { |k| [k.tr("A-Z-", "a-z_").to_sym, self[k]] } # steep:ignore
+                                                                                               ~~~~~~~~~~~~
+
+lib/http/options/definitions.rb:48:32: [warning] Empty kwargs doesn't have type annotation
+│ Diagnostic ID: Ruby::UnannotatedEmptyCollection
+│
+└                     feature.new(**opts_or_feature)
+                                  ~~~~~~~~~~~~~~~~~
+
+Detected 6 problems from 4 files
+exit=1
+
+=== Full lib / HTTP.rb af92836 / RBS 9a2c174 ===
+RBS 9a2c174
+eefc606ffe431e37ac799ca86756791601ee451fb6bed1d5d217c0131dca4f50  /opt/9a2c174/cache/rbs-4.1.0.pre.2.gem
+bundle exec rake steep
+ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [aarch64-linux]
+Steep 2.0.0, RBS 4.1.0.pre.2 from /opt/9a2c174/gems/rbs-4.1.0.pre.2
+/opt/9a2c174/gems/rbs-4.1.0.pre.2/lib/rbs_extension.so
+/opt/9a2c174/gems/rbs-4.1.0.pre.2/lib/rbs.rb
+Non-RBS bundle: 806027608a5eada054c47f9b074f97889662140afd2e60fca292cd8746ae1a86
+# Type checking files:
+
+Parsed /opt/9a2c174/gems/rbs-4.1.0.pre.2/core/array.rbs sha256=67a0d148f4382a30e2e29080834ee55fd4d7d306a6cbc89d394dd9866931c997
+  def sum: (?untyped init) -> untyped
+         | (?untyped init) { (E e) -> untyped } -> untyped
+  def to_h: () -> Hash[untyped, untyped]
+          | [T, S] () { (E) -> [ T, S ] } -> Hash[T, S]
+.....................................F......F.......F...........
+
+lib/http/options.rb:64:39: [warning] Redundant ignore comment
+│ Diagnostic ID: Ruby::RedundantIgnoreComment
+│
+└         super(**(options || kwargs)) # steep:ignore
+                                         ~~~~~~~~~~~~
+
+lib/http/options/definitions.rb:48:53: [warning] Redundant ignore comment
+│ Diagnostic ID: Ruby::RedundantIgnoreComment
+│
+└                     feature.new(**opts_or_feature) # steep:ignore
+                                                       ~~~~~~~~~~~~
+
+lib/http/response/status.rb:69:34: [warning] Cannot allow block body have type `::Array[(::Symbol | ::Integer)]` because declared as type `::Hash::_Pair[A(16), B(17)]`
+│   ::Array[(::Symbol | ::Integer)] <: ::Hash::_Pair[A(16), B(17)]
+│     () -> ::Array[(::Symbol | ::Integer)] <: () -> [A(16), B(17)]
+│       ::Array[(::Symbol | ::Integer)] <: [A(16), B(17)]
+│
+│ Diagnostic ID: Ruby::BlockBodyTypeMismatch
+│
+└       SYMBOL_CODES = SYMBOLS.to_h { |k, v| [v, k] }.freeze
+                                    ~~~~~~~~~~~~~~~~~
+
+Detected 3 problems from 3 files
+1
+
+=== Full lib / HTTP.rb 6430df6 (all six changed files) / RBS 9a2c174 ===
+RBS 9a2c174
+eefc606ffe431e37ac799ca86756791601ee451fb6bed1d5d217c0131dca4f50  /opt/9a2c174/cache/rbs-4.1.0.pre.2.gem
+bundle exec rake steep
+ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [aarch64-linux]
+Steep 2.0.0, RBS 4.1.0.pre.2 from /opt/9a2c174/gems/rbs-4.1.0.pre.2
+/opt/9a2c174/gems/rbs-4.1.0.pre.2/lib/rbs_extension.so
+/opt/9a2c174/gems/rbs-4.1.0.pre.2/lib/rbs.rb
+Non-RBS bundle: 806027608a5eada054c47f9b074f97889662140afd2e60fca292cd8746ae1a86
+# Type checking files:
+
+Parsed /opt/9a2c174/gems/rbs-4.1.0.pre.2/core/array.rbs sha256=67a0d148f4382a30e2e29080834ee55fd4d7d306a6cbc89d394dd9866931c997
+  def sum: (?untyped init) -> untyped
+         | (?untyped init) { (E e) -> untyped } -> untyped
+  def to_h: () -> Hash[untyped, untyped]
+          | [T, S] () { (E) -> [ T, S ] } -> Hash[T, S]
+...........F....F................F..............................
+
+lib/http/form_data/composite_io.rb:57:37: [warning] Redundant ignore comment
+│ Diagnostic ID: Ruby::RedundantIgnoreComment
+│
+└         @size ||= @ios.sum(&:size) # steep:ignore
+                                       ~~~~~~~~~~~~
+
+lib/http/options.rb:184:89: [warning] Redundant ignore comment
+│ Diagnostic ID: Ruby::RedundantIgnoreComment
+│
+└       self.class.defined_options.to_h { |opt_name| [opt_name, public_send(opt_name)] } # steep:ignore
+                                                                                           ~~~~~~~~~~~~
+
+lib/http/headers.rb:187:39: [warning] Redundant ignore comment
+│ Diagnostic ID: Ruby::RedundantIgnoreComment
+│
+└       keys.to_h { |k| [k, self[k]] } # steep:ignore
+                                         ~~~~~~~~~~~~
+
+lib/http/headers.rb:203:93: [warning] Redundant ignore comment
+│ Diagnostic ID: Ruby::RedundantIgnoreComment
+│
+└       hash = @pile.map { |_, k, _| k }.to_h { |k| [k.tr("A-Z-", "a-z_").to_sym, self[k]] } # steep:ignore
+                                                                                               ~~~~~~~~~~~~
+
+Detected 4 problems from 3 files
+exit=1
+
+=== Full lib / HTTP.rb af92836 / RBS 179eee2 ===
+RBS 179eee2
+00d756f586f9825f0f8342316f675b3c7bb04186f85f387a14c067ee952b702e  /opt/179eee2/cache/rbs-4.1.0.pre.2.gem
+bundle exec rake steep
+ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [aarch64-linux]
+Steep 2.0.0, RBS 4.1.0.pre.2 from /opt/179eee2/gems/rbs-4.1.0.pre.2
+/opt/179eee2/gems/rbs-4.1.0.pre.2/lib/rbs_extension.so
+/opt/179eee2/gems/rbs-4.1.0.pre.2/lib/rbs.rb
+Non-RBS bundle: 806027608a5eada054c47f9b074f97889662140afd2e60fca292cd8746ae1a86
+# Type checking files:
+
+Parsed /opt/179eee2/gems/rbs-4.1.0.pre.2/core/array.rbs sha256=39a0a5b2940879f9d57cdd7786a101ca30a68ce3aa605db45be13d3f7f0a9ea3
+  def sum: (?untyped init) ?{ (E e) -> untyped } -> untyped # This would be usable if we had `where E < Complex`, etc
+  def to_h: () -> Hash[untyped, untyped]
+          | [K, V] () { (E element) -> Hash::_Pair[K, V] } -> Hash[K, V]
+.................................F......F..F........FF....F.....
+
+lib/http/headers.rb:187:16: [warning] Cannot allow block body have type `::Array[(::String | ::Array[::String] | nil)]` because declared as type `::Hash::_Pair[::String, (::String | ::Array[::String] | nil)]`
+│   ::Array[(::String | ::Array[::String] | nil)] <: ::Hash::_Pair[::String, (::String | ::Array[::String] | nil)]
+│     () -> ::Array[(::String | ::Array[::String] | nil)] <: () -> [::String, (::String | ::Array[::String] | nil)]
+│       ::Array[(::String | ::Array[::String] | nil)] <: [::String, (::String | ::Array[::String] | nil)]
+│
+│ Diagnostic ID: Ruby::BlockBodyTypeMismatch
+│
+└       keys.to_h { |k| [k, self[k]] }
+                  ~~~~~~~~~~~~~~~~~~~~
+
+lib/http/headers.rb:203:44: [warning] Cannot allow block body have type `::Array[untyped]` because declared as type `::Hash::_Pair[K(7), V(8)]`
+│   ::Array[untyped] <: ::Hash::_Pair[K(7), V(8)]
+│     () -> ::Array[untyped] <: () -> [K(7), V(8)]
+│       ::Array[untyped] <: [K(7), V(8)]
+│
+│ Diagnostic ID: Ruby::BlockBodyTypeMismatch
+│
+└       hash = @pile.map { |_, k, _| k }.to_h { |k| [k.tr("A-Z-", "a-z_").to_sym, self[k]] }
+                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+lib/http/options/definitions.rb:48:53: [warning] Redundant ignore comment
+│ Diagnostic ID: Ruby::RedundantIgnoreComment
+│
+└                     feature.new(**opts_or_feature) # steep:ignore
+                                                       ~~~~~~~~~~~~
+
+lib/http/options.rb:184:38: [warning] Cannot allow block body have type `::Array[untyped]` because declared as type `::Hash::_Pair[::Symbol, untyped]`
+│   ::Array[untyped] <: ::Hash::_Pair[::Symbol, untyped]
+│     () -> ::Array[untyped] <: () -> [::Symbol, untyped]
+│       ::Array[untyped] <: [::Symbol, untyped]
+│
+│ Diagnostic ID: Ruby::BlockBodyTypeMismatch
+│
+└       self.class.defined_options.to_h { |opt_name| [opt_name, public_send(opt_name)] }
+                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+lib/http/options.rb:64:39: [warning] Redundant ignore comment
+│ Diagnostic ID: Ruby::RedundantIgnoreComment
+│
+└         super(**(options || kwargs)) # steep:ignore
+                                         ~~~~~~~~~~~~
+
+lib/http/response/status.rb:69:34: [warning] Cannot allow block body have type `::Array[(::Symbol | ::Integer)]` because declared as type `::Hash::_Pair[A(16), B(17)]`
+│   ::Array[(::Symbol | ::Integer)] <: ::Hash::_Pair[A(16), B(17)]
+│     () -> ::Array[(::Symbol | ::Integer)] <: () -> [A(16), B(17)]
+│       ::Array[(::Symbol | ::Integer)] <: [A(16), B(17)]
+│
+│ Diagnostic ID: Ruby::BlockBodyTypeMismatch
+│
+└       SYMBOL_CODES = SYMBOLS.to_h { |k, v| [v, k] }.freeze
+                                    ~~~~~~~~~~~~~~~~~
+
+lib/http/form_data/composite_io.rb:57:27: [warning] Cannot pass a value of type `::Proc` as a block-pass-argument of type `(^(untyped) -> untyped | nil)`
+│   ::Proc <: (^(untyped) -> untyped | nil)
+│     ::Proc <: ^(untyped) -> untyped
+│
+│ Diagnostic ID: Ruby::BlockTypeMismatch
+│
+└         @size ||= @ios.sum(&:size)
+                             ~~~~~~
+
+lib/http/timeout/per_operation.rb:12:41: [warning] Cannot allow block body have type `::Array[::Symbol]` because declared as type `::Hash::_Pair[K(4), V(5)]`
+│   ::Array[::Symbol] <: ::Hash::_Pair[K(4), V(5)]
+│     () -> ::Array[::Symbol] <: () -> [K(4), V(5)]
+│       ::Array[::Symbol] <: [K(4), V(5)]
+│
+│ Diagnostic ID: Ruby::BlockBodyTypeMismatch
+│
+└       KEYS = %i[read write connect].to_h { |k| [k, :"#{k}_timeout"] }.freeze
+                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Detected 8 problems from 6 files
+1
+
+=== Full lib / HTTP.rb 6430df6 (all six changed files) / RBS 179eee2 ===
+RBS 179eee2
+00d756f586f9825f0f8342316f675b3c7bb04186f85f387a14c067ee952b702e  /opt/179eee2/cache/rbs-4.1.0.pre.2.gem
+bundle exec rake steep
+ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [aarch64-linux]
+Steep 2.0.0, RBS 4.1.0.pre.2 from /opt/179eee2/gems/rbs-4.1.0.pre.2
+/opt/179eee2/gems/rbs-4.1.0.pre.2/lib/rbs_extension.so
+/opt/179eee2/gems/rbs-4.1.0.pre.2/lib/rbs.rb
+Non-RBS bundle: 806027608a5eada054c47f9b074f97889662140afd2e60fca292cd8746ae1a86
+# Type checking files:
+
+Parsed /opt/179eee2/gems/rbs-4.1.0.pre.2/core/array.rbs sha256=39a0a5b2940879f9d57cdd7786a101ca30a68ce3aa605db45be13d3f7f0a9ea3
+  def sum: (?untyped init) ?{ (E e) -> untyped } -> untyped # This would be usable if we had `where E < Complex`, etc
+  def to_h: () -> Hash[untyped, untyped]
+          | [K, V] () { (E element) -> Hash::_Pair[K, V] } -> Hash[K, V]
+................................................................
+
+No type error detected. 🍵
+exit=0
+
+=== Full lib / HTTP.rb af92836 / RBS 4.1.3 ===
+RBS 4.1.3
+0c4474a9751cdc14364bfad0b3e53678323bbdc2c31683b0445932867dbab8c4  /opt/4.1.3/cache/rbs-4.1.3.gem
+bundle exec rake steep
+ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [aarch64-linux]
+Steep 2.0.0, RBS 4.1.3 from /opt/4.1.3/gems/rbs-4.1.3
+/opt/4.1.3/gems/rbs-4.1.3/lib/rbs_extension.so
+/opt/4.1.3/gems/rbs-4.1.3/lib/rbs.rb
+Non-RBS bundle: 806027608a5eada054c47f9b074f97889662140afd2e60fca292cd8746ae1a86
+# Type checking files:
+
+Parsed /opt/4.1.3/gems/rbs-4.1.3/core/array.rbs sha256=39a0a5b2940879f9d57cdd7786a101ca30a68ce3aa605db45be13d3f7f0a9ea3
+  def sum: (?untyped init) ?{ (E e) -> untyped } -> untyped # This would be usable if we had `where E < Complex`, etc
+  def to_h: () -> Hash[untyped, untyped]
+          | [K, V] () { (E element) -> Hash::_Pair[K, V] } -> Hash[K, V]
+..............................F..........F.....FF......F...F....
+
+lib/http/headers.rb:187:16: [warning] Cannot allow block body have type `::Array[(::String | ::Array[::String] | nil)]` because declared as type `::Hash::_Pair[::String, (::String | ::Array[::String] | nil)]`
+│   ::Array[(::String | ::Array[::String] | nil)] <: ::Hash::_Pair[::String, (::String | ::Array[::String] | nil)]
+│     () -> ::Array[(::String | ::Array[::String] | nil)] <: () -> [::String, (::String | ::Array[::String] | nil)]
+│       ::Array[(::String | ::Array[::String] | nil)] <: [::String, (::String | ::Array[::String] | nil)]
+│
+│ Diagnostic ID: Ruby::BlockBodyTypeMismatch
+│
+└       keys.to_h { |k| [k, self[k]] }
+                  ~~~~~~~~~~~~~~~~~~~~
+
+lib/http/headers.rb:203:44: [warning] Cannot allow block body have type `::Array[untyped]` because declared as type `::Hash::_Pair[K(7), V(8)]`
+│   ::Array[untyped] <: ::Hash::_Pair[K(7), V(8)]
+│     () -> ::Array[untyped] <: () -> [K(7), V(8)]
+│       ::Array[untyped] <: [K(7), V(8)]
+│
+│ Diagnostic ID: Ruby::BlockBodyTypeMismatch
+│
+└       hash = @pile.map { |_, k, _| k }.to_h { |k| [k.tr("A-Z-", "a-z_").to_sym, self[k]] }
+                                              ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+lib/http/options/definitions.rb:48:53: [warning] Redundant ignore comment
+│ Diagnostic ID: Ruby::RedundantIgnoreComment
+│
+└                     feature.new(**opts_or_feature) # steep:ignore
+                                                       ~~~~~~~~~~~~
+
+lib/http/options.rb:184:38: [warning] Cannot allow block body have type `::Array[untyped]` because declared as type `::Hash::_Pair[::Symbol, untyped]`
+│   ::Array[untyped] <: ::Hash::_Pair[::Symbol, untyped]
+│     () -> ::Array[untyped] <: () -> [::Symbol, untyped]
+│       ::Array[untyped] <: [::Symbol, untyped]
+│
+│ Diagnostic ID: Ruby::BlockBodyTypeMismatch
+│
+└       self.class.defined_options.to_h { |opt_name| [opt_name, public_send(opt_name)] }
+                                        ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+lib/http/options.rb:64:39: [warning] Redundant ignore comment
+│ Diagnostic ID: Ruby::RedundantIgnoreComment
+│
+└         super(**(options || kwargs)) # steep:ignore
+                                         ~~~~~~~~~~~~
+
+lib/http/response/status.rb:69:34: [warning] Cannot allow block body have type `::Array[(::Symbol | ::Integer)]` because declared as type `::Hash::_Pair[A(16), B(17)]`
+│   ::Array[(::Symbol | ::Integer)] <: ::Hash::_Pair[A(16), B(17)]
+│     () -> ::Array[(::Symbol | ::Integer)] <: () -> [A(16), B(17)]
+│       ::Array[(::Symbol | ::Integer)] <: [A(16), B(17)]
+│
+│ Diagnostic ID: Ruby::BlockBodyTypeMismatch
+│
+└       SYMBOL_CODES = SYMBOLS.to_h { |k, v| [v, k] }.freeze
+                                    ~~~~~~~~~~~~~~~~~
+
+lib/http/form_data/composite_io.rb:57:27: [warning] Cannot pass a value of type `::Proc` as a block-pass-argument of type `(^(untyped) -> untyped | nil)`
+│   ::Proc <: (^(untyped) -> untyped | nil)
+│     ::Proc <: ^(untyped) -> untyped
+│
+│ Diagnostic ID: Ruby::BlockTypeMismatch
+│
+└         @size ||= @ios.sum(&:size)
+                             ~~~~~~
+
+lib/http/timeout/per_operation.rb:12:41: [warning] Cannot allow block body have type `::Array[::Symbol]` because declared as type `::Hash::_Pair[K(4), V(5)]`
+│   ::Array[::Symbol] <: ::Hash::_Pair[K(4), V(5)]
+│     () -> ::Array[::Symbol] <: () -> [K(4), V(5)]
+│       ::Array[::Symbol] <: [K(4), V(5)]
+│
+│ Diagnostic ID: Ruby::BlockBodyTypeMismatch
+│
+└       KEYS = %i[read write connect].to_h { |k| [k, :"#{k}_timeout"] }.freeze
+                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Detected 8 problems from 6 files
+1
+
+=== Full lib / HTTP.rb 6430df6 (all six changed files) / RBS 4.1.3 ===
+RBS 4.1.3
+0c4474a9751cdc14364bfad0b3e53678323bbdc2c31683b0445932867dbab8c4  /opt/4.1.3/cache/rbs-4.1.3.gem
+bundle exec rake steep
+ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [aarch64-linux]
+Steep 2.0.0, RBS 4.1.3 from /opt/4.1.3/gems/rbs-4.1.3
+/opt/4.1.3/gems/rbs-4.1.3/lib/rbs_extension.so
+/opt/4.1.3/gems/rbs-4.1.3/lib/rbs.rb
+Non-RBS bundle: 806027608a5eada054c47f9b074f97889662140afd2e60fca292cd8746ae1a86
+# Type checking files:
+
+Parsed /opt/4.1.3/gems/rbs-4.1.3/core/array.rbs sha256=39a0a5b2940879f9d57cdd7786a101ca30a68ce3aa605db45be13d3f7f0a9ea3
+  def sum: (?untyped init) ?{ (E e) -> untyped } -> untyped # This would be usable if we had `where E < Complex`, etc
+  def to_h: () -> Hash[untyped, untyped]
+          | [K, V] () { (E element) -> Hash::_Pair[K, V] } -> Hash[K, V]
+................................................................
+
+No type error detected. 🫖
+exit=0
+
+=== First parent / HTTP.rb af92836 with only literal hash / timeout file ===
+RBS 9a2c174
+eefc606ffe431e37ac799ca86756791601ee451fb6bed1d5d217c0131dca4f50  /opt/9a2c174/cache/rbs-4.1.0.pre.2.gem
+Run options: --seed 10721
+
+# Running:
+
+bundle exec rake steep
+ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [aarch64-linux]
+Steep 2.0.0, RBS 4.1.0.pre.2 from /opt/9a2c174/gems/rbs-4.1.0.pre.2
+/opt/9a2c174/gems/rbs-4.1.0.pre.2/lib/rbs_extension.so
+/opt/9a2c174/gems/rbs-4.1.0.pre.2/lib/rbs.rb
+Non-RBS bundle: 806027608a5eada054c47f9b074f97889662140afd2e60fca292cd8746ae1a86
+# Type checking files:
+
+Parsed /opt/9a2c174/gems/rbs-4.1.0.pre.2/core/array.rbs sha256=67a0d148f4382a30e2e29080834ee55fd4d7d306a6cbc89d394dd9866931c997
+  def sum: (?untyped init) -> untyped
+         | (?untyped init) { (E e) -> untyped } -> untyped
+  def to_h: () -> Hash[untyped, untyped]
+          | [T, S] () { (E) -> [ T, S ] } -> Hash[T, S]
+Parsed /opt/9a2c174/gems/rbs-4.1.0.pre.2/core/array.rbs sha256=67a0d148f4382a30e2e29080834ee55fd4d7d306a6cbc89d394dd9866931c997
+  def sum: (?untyped init) -> untyped
+         | (?untyped init) { (E e) -> untyped } -> untyped
+  def to_h: () -> Hash[untyped, untyped]
+          | [T, S] () { (E) -> [ T, S ] } -> Hash[T, S]
+Parsed /opt/9a2c174/gems/rbs-4.1.0.pre.2/core/array.rbs sha256=67a0d148f4382a30e2e29080834ee55fd4d7d306a6cbc89d394dd9866931c997
+  def sum: (?untyped init) -> untyped
+         | (?untyped init) { (E e) -> untyped } -> untyped
+  def to_h: () -> Hash[untyped, untyped]
+          | [T, S] () { (E) -> [ T, S ] } -> Hash[T, S]
+Parsed /opt/9a2c174/gems/rbs-4.1.0.pre.2/core/array.rbs sha256=67a0d148f4382a30e2e29080834ee55fd4d7d306a6cbc89d394dd9866931c997
+  def sum: (?untyped init) -> untyped
+         | (?untyped init) { (E e) -> untyped } -> untyped
+  def to_h: () -> Hash[untyped, untyped]
+          | [T, S] () { (E) -> [ T, S ] } -> Hash[T, S]
+Parsed /opt/9a2c174/gems/rbs-4.1.0.pre.2/core/array.rbs sha256=67a0d148f4382a30e2e29080834ee55fd4d7d306a6cbc89d394dd9866931c997
+  def sum: (?untyped init) -> untyped
+         | (?untyped init) { (E e) -> untyped } -> untyped
+  def to_h: () -> Hash[untyped, untyped]
+          | [T, S] () { (E) -> [ T, S ] } -> Hash[T, S]
+Parsed /opt/9a2c174/gems/rbs-4.1.0.pre.2/core/array.rbs sha256=67a0d148f4382a30e2e29080834ee55fd4d7d306a6cbc89d394dd9866931c997
+  def sum: (?untyped init) -> untyped
+         | (?untyped init) { (E e) -> untyped } -> untyped
+  def to_h: () -> Hash[untyped, untyped]
+          | [T, S] () { (E) -> [ T, S ] } -> Hash[T, S]
+Parsed /opt/9a2c174/gems/rbs-4.1.0.pre.2/core/array.rbs sha256=67a0d148f4382a30e2e29080834ee55fd4d7d306a6cbc89d394dd9866931c997
+  def sum: (?untyped init) -> untyped
+         | (?untyped init) { (E e) -> untyped } -> untyped
+  def to_h: () -> Hash[untyped, untyped]
+          | [T, S] () { (E) -> [ T, S ] } -> Hash[T, S]
+Parsed /opt/9a2c174/gems/rbs-4.1.0.pre.2/core/array.rbs sha256=67a0d148f4382a30e2e29080834ee55fd4d7d306a6cbc89d394dd9866931c997
+  def sum: (?untyped init) -> untyped
+         | (?untyped init) { (E e) -> untyped } -> untyped
+  def to_h: () -> Hash[untyped, untyped]
+          | [T, S] () { (E) -> [ T, S ] } -> Hash[T, S]
+Parsed /opt/9a2c174/gems/rbs-4.1.0.pre.2/core/array.rbs sha256=67a0d148f4382a30e2e29080834ee55fd4d7d306a6cbc89d394dd9866931c997
+  def sum: (?untyped init) -> untyped
+         | (?untyped init) { (E e) -> untyped } -> untyped
+  def to_h: () -> Hash[untyped, untyped]
+          | [T, S] () { (E) -> [ T, S ] } -> Hash[T, S]
+Parsed /opt/9a2c174/gems/rbs-4.1.0.pre.2/core/array.rbs sha256=67a0d148f4382a30e2e29080834ee55fd4d7d306a6cbc89d394dd9866931c997
+  def sum: (?untyped init) -> untyped
+         | (?untyped init) { (E e) -> untyped } -> untyped
+  def to_h: () -> Hash[untyped, untyped]
+          | [T, S] () { (E) -> [ T, S ] } -> Hash[T, S]
+Parsed /opt/9a2c174/gems/rbs-4.1.0.pre.2/core/array.rbs sha256=67a0d148f4382a30e2e29080834ee55fd4d7d306a6cbc89d394dd9866931c997
+  def sum: (?untyped init) -> untyped
+         | (?untyped init) { (E e) -> untyped } -> untyped
+  def to_h: () -> Hash[untyped, untyped]
+          | [T, S] () { (E) -> [ T, S ] } -> Hash[T, S]
+Parsed /opt/9a2c174/gems/rbs-4.1.0.pre.2/core/array.rbs sha256=67a0d148f4382a30e2e29080834ee55fd4d7d306a6cbc89d394dd9866931c997
+  def sum: (?untyped init) -> untyped
+         | (?untyped init) { (E e) -> untyped } -> untyped
+  def to_h: () -> Hash[untyped, untyped]
+          | [T, S] () { (E) -> [ T, S ] } -> Hash[T, S]
+Parsed /opt/9a2c174/gems/rbs-4.1.0.pre.2/core/array.rbs sha256=67a0d148f4382a30e2e29080834ee55fd4d7d306a6cbc89d394dd9866931c997
+  def sum: (?untyped init) -> untyped
+         | (?untyped init) { (E e) -> untyped } -> untyped
+  def to_h: () -> Hash[untyped, untyped]
+          | [T, S] () { (E) -> [ T, S ] } -> Hash[T, S]
+Parsed /opt/9a2c174/gems/rbs-4.1.0.pre.2/core/array.rbs sha256=67a0d148f4382a30e2e29080834ee55fd4d7d306a6cbc89d394dd9866931c997
+  def sum: (?untyped init) -> untyped
+         | (?untyped init) { (E e) -> untyped } -> untyped
+  def to_h: () -> Hash[untyped, untyped]
+          | [T, S] () { (E) -> [ T, S ] } -> Hash[T, S]
+Parsed /opt/9a2c174/gems/rbs-4.1.0.pre.2/core/array.rbs sha256=67a0d148f4382a30e2e29080834ee55fd4d7d306a6cbc89d394dd9866931c997
+  def sum: (?untyped init) -> untyped
+         | (?untyped init) { (E e) -> untyped } -> untyped
+  def to_h: () -> Hash[untyped, untyped]
+          | [T, S] () { (E) -> [ T, S ] } -> Hash[T, S]
+Parsed /opt/9a2c174/gems/rbs-4.1.0.pre.2/core/array.rbs sha256=67a0d148f4382a30e2e29080834ee55fd4d7d306a6cbc89d394dd9866931c997
+  def sum: (?untyped init) -> untyped
+         | (?untyped init) { (E e) -> untyped } -> untyped
+  def to_h: () -> Hash[untyped, untyped]
+          | [T, S] () { (E) -> [ T, S ] } -> Hash[T, S]
+Parsed /opt/9a2c174/gems/rbs-4.1.0.pre.2/core/array.rbs sha256=67a0d148f4382a30e2e29080834ee55fd4d7d306a6cbc89d394dd9866931c997
+  def sum: (?untyped init) -> untyped
+         | (?untyped init) { (E e) -> untyped } -> untyped
+  def to_h: () -> Hash[untyped, untyped]
+          | [T, S] () { (E) -> [ T, S ] } -> Hash[T, S]
+....
+
+No type error detected. 🧉
+.
+
+Finished in 3.122403s, 0.3203 runs/s, 0.3203 assertions/s.
+
+1 runs, 1 assertions, 0 failures, 0 errors, 0 skips
+exit=0

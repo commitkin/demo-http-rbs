@@ -1,0 +1,7 @@
+diff --git a/lib/http/timeout/per_operation.rb b/lib/http/timeout/per_operation.rb
+index 5a5d385..b7a6724 100644
+--- a/lib/http/timeout/per_operation.rb
++++ b/lib/http/timeout/per_operation.rb
+@@ -12 +12 @@ module HTTP
+-      KEYS = %i[read write connect].to_h { |k| [k, :"#{k}_timeout"] }.freeze
++      KEYS = { read: :read_timeout, write: :write_timeout, connect: :connect_timeout }.freeze

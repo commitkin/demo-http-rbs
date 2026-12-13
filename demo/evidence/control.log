@@ -1,0 +1,247 @@
+Local independent control. Linux x86-64, Ruby 3.4.8, Bundler 2.6.9, Steep 2.0.0.
+HTTP.rb demo 214ce638f813820a3fe7e223fd7d4f4511713d08. Fixed runs apply only demo/literal.patch from HTTP.rb 6430df64.
+Command for each run: bundle exec rake test -f demo/Rakefile
+Excerpts start at runner bundle verification. Repeated worker signature lines omitted.
+
+=== RBS candidate / HTTP.rb fixed ===
+COMMITKIN_BUNDLE {"installed":"635b5361d80fc20771f246882fb4962ba614b8726a51740f08ddb82510b4e5f8","dependencies":"43b674478d6ec7aacb6c39164b38fce948f7160e599eb4771433ca62a8bdccf2","artifact":"635b5361d80fc20771f246882fb4962ba614b8726a51740f08ddb82510b4e5f8"}
+COMMITKIN_TEST_START
+Run options: --seed 5398
+
+# Running:
+
+bundle exec rake steep
+ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [x86_64-linux]
+Steep 2.0.0, RBS 4.1.0.pre.2 from /tmp/commitkin-gem-20261213-1-yayge6/gems/rbs-4.1.0.pre.2
+/tmp/commitkin-gem-20261213-1-yayge6/gems/rbs-4.1.0.pre.2/lib/rbs_extension.so
+/tmp/commitkin-gem-20261213-1-yayge6/gems/rbs-4.1.0.pre.2/lib/rbs.rb
+Installed RBS archive sha256=635b5361d80fc20771f246882fb4962ba614b8726a51740f08ddb82510b4e5f8 build_epoch=315619200
+Non-RBS bundle: f1380f353c8936f1b24f4d03110a0305163b29acb40f79267526b7f1d114220e
+# Type checking files:
+
+Parsed /tmp/commitkin-gem-20261213-1-yayge6/gems/rbs-4.1.0.pre.2/core/array.rbs sha256=39a0a5b2940879f9d57cdd7786a101ca30a68ce3aa605db45be13d3f7f0a9ea3
+  def sum: (?untyped init) ?{ (E e) -> untyped } -> untyped # This would be usable if we had `where E < Complex`, etc
+  def to_h: () -> Hash[untyped, untyped]
+          | [K, V] () { (E element) -> Hash::_Pair[K, V] } -> Hash[K, V]
+....
+
+No type error detected. 🍵
+.
+
+Finished in 6.405025s, 0.1561 runs/s, 0.1561 assertions/s.
+
+1 runs, 1 assertions, 0 failures, 0 errors, 0 skips
+exit=0
+
+=== RBS candidate / HTTP.rb original ===
+COMMITKIN_BUNDLE {"installed":"635b5361d80fc20771f246882fb4962ba614b8726a51740f08ddb82510b4e5f8","dependencies":"43b674478d6ec7aacb6c39164b38fce948f7160e599eb4771433ca62a8bdccf2","artifact":"635b5361d80fc20771f246882fb4962ba614b8726a51740f08ddb82510b4e5f8"}
+COMMITKIN_TEST_START
+Run options: --seed 30240
+
+# Running:
+
+bundle exec rake steep
+ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [x86_64-linux]
+Steep 2.0.0, RBS 4.1.0.pre.2 from /tmp/commitkin-gem-20261213-1-oyxgrz/gems/rbs-4.1.0.pre.2
+/tmp/commitkin-gem-20261213-1-oyxgrz/gems/rbs-4.1.0.pre.2/lib/rbs_extension.so
+/tmp/commitkin-gem-20261213-1-oyxgrz/gems/rbs-4.1.0.pre.2/lib/rbs.rb
+Installed RBS archive sha256=635b5361d80fc20771f246882fb4962ba614b8726a51740f08ddb82510b4e5f8 build_epoch=315619200
+Non-RBS bundle: f1380f353c8936f1b24f4d03110a0305163b29acb40f79267526b7f1d114220e
+# Type checking files:
+
+Parsed /tmp/commitkin-gem-20261213-1-oyxgrz/gems/rbs-4.1.0.pre.2/core/array.rbs sha256=39a0a5b2940879f9d57cdd7786a101ca30a68ce3aa605db45be13d3f7f0a9ea3
+  def sum: (?untyped init) ?{ (E e) -> untyped } -> untyped # This would be usable if we had `where E < Complex`, etc
+  def to_h: () -> Hash[untyped, untyped]
+          | [K, V] () { (E element) -> Hash::_Pair[K, V] } -> Hash[K, V]
+..F.
+
+lib/http/timeout/per_operation.rb:12:41: [warning] Cannot allow block body have type `::Array[::Symbol]` because declared as type `::Hash::_Pair[K(1), V(2)]`
+│   ::Array[::Symbol] <: ::Hash::_Pair[K(1), V(2)]
+│     () -> ::Array[::Symbol] <: () -> [K(1), V(2)]
+│       ::Array[::Symbol] <: [K(1), V(2)]
+│
+│ Diagnostic ID: Ruby::BlockBodyTypeMismatch
+│
+└       KEYS = %i[read write connect].to_h { |k| [k, :"#{k}_timeout"] }.freeze
+                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Detected 1 problem from 1 file
+F
+
+Finished in 6.344119s, 0.1576 runs/s, 0.1576 assertions/s.
+
+  1) Failure:
+HTTPTypeCheckTest#test_timeout_mapping [demo/type_check_test.rb:11]:
+lib/http/timeout/per_operation.rb:12:41: [warning] Cannot allow block body have type `::Array[::Symbol]` because declared as type `::Hash::_Pair[K(1), V(2)]`
+
+
+1 runs, 1 assertions, 1 failures, 0 errors, 0 skips
+exit=1
+
+=== RBS parent / HTTP.rb original ===
+COMMITKIN_BUNDLE {"installed":"cc083c007fd249447e7c53a8dba59c9cacb6815bce32e9420389cc792e6ea388","dependencies":"43b674478d6ec7aacb6c39164b38fce948f7160e599eb4771433ca62a8bdccf2","artifact":"cc083c007fd249447e7c53a8dba59c9cacb6815bce32e9420389cc792e6ea388"}
+COMMITKIN_TEST_START
+Run options: --seed 5230
+
+# Running:
+
+bundle exec rake steep
+ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [x86_64-linux]
+Steep 2.0.0, RBS 4.1.0.pre.2 from /tmp/commitkin-gem-20261213-1-oaqeyf/gems/rbs-4.1.0.pre.2
+/tmp/commitkin-gem-20261213-1-oaqeyf/gems/rbs-4.1.0.pre.2/lib/rbs_extension.so
+/tmp/commitkin-gem-20261213-1-oaqeyf/gems/rbs-4.1.0.pre.2/lib/rbs.rb
+Installed RBS archive sha256=cc083c007fd249447e7c53a8dba59c9cacb6815bce32e9420389cc792e6ea388 build_epoch=315619200
+Non-RBS bundle: f1380f353c8936f1b24f4d03110a0305163b29acb40f79267526b7f1d114220e
+# Type checking files:
+
+Parsed /tmp/commitkin-gem-20261213-1-oaqeyf/gems/rbs-4.1.0.pre.2/core/array.rbs sha256=67a0d148f4382a30e2e29080834ee55fd4d7d306a6cbc89d394dd9866931c997
+  def sum: (?untyped init) -> untyped
+         | (?untyped init) { (E e) -> untyped } -> untyped
+  def to_h: () -> Hash[untyped, untyped]
+          | [T, S] () { (E) -> [ T, S ] } -> Hash[T, S]
+....
+
+No type error detected. 🫖
+.
+
+Finished in 7.894833s, 0.1267 runs/s, 0.1267 assertions/s.
+
+1 runs, 1 assertions, 0 failures, 0 errors, 0 skips
+exit=0
+
+=== RBS 4.0.3 / HTTP.rb original ===
+COMMITKIN_BUNDLE {"installed":"5a7bf70e2628549d9a1f44eae447b2cfe55968a9c60cfff52693a4bdcc020e14","dependencies":"43b674478d6ec7aacb6c39164b38fce948f7160e599eb4771433ca62a8bdccf2","artifact":"5a7bf70e2628549d9a1f44eae447b2cfe55968a9c60cfff52693a4bdcc020e14"}
+COMMITKIN_TEST_START
+Run options: --seed 37166
+
+# Running:
+
+bundle exec rake steep
+ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [x86_64-linux]
+Steep 2.0.0, RBS 4.0.3 from /tmp/commitkin-gem-20261213-1-fzjmg/gems/rbs-4.0.3
+/tmp/commitkin-gem-20261213-1-fzjmg/gems/rbs-4.0.3/lib/rbs_extension.so
+/tmp/commitkin-gem-20261213-1-fzjmg/gems/rbs-4.0.3/lib/rbs.rb
+Installed RBS archive sha256=5a7bf70e2628549d9a1f44eae447b2cfe55968a9c60cfff52693a4bdcc020e14 build_epoch=315532800
+Non-RBS bundle: f1380f353c8936f1b24f4d03110a0305163b29acb40f79267526b7f1d114220e
+# Type checking files:
+
+Parsed /tmp/commitkin-gem-20261213-1-fzjmg/gems/rbs-4.0.3/core/array.rbs sha256=bb39f3b3a0d759c01694a5329d9db682bf52c9ca5e73a3a9adf42bc2efa9ce46
+  def sum: (?untyped init) -> untyped
+         | (?untyped init) { (Elem e) -> untyped } -> untyped
+  def to_h: () -> Hash[untyped, untyped]
+          | [T, S] () { (Elem) -> [ T, S ] } -> Hash[T, S]
+....
+
+No type error detected. 🫖
+.
+
+Finished in 7.370834s, 0.1357 runs/s, 0.1357 assertions/s.
+
+1 runs, 1 assertions, 0 failures, 0 errors, 0 skips
+exit=0
+
+=== RBS 4.0.3 / HTTP.rb fixed ===
+COMMITKIN_BUNDLE {"installed":"5a7bf70e2628549d9a1f44eae447b2cfe55968a9c60cfff52693a4bdcc020e14","dependencies":"43b674478d6ec7aacb6c39164b38fce948f7160e599eb4771433ca62a8bdccf2","artifact":"5a7bf70e2628549d9a1f44eae447b2cfe55968a9c60cfff52693a4bdcc020e14"}
+COMMITKIN_TEST_START
+Run options: --seed 61317
+
+# Running:
+
+bundle exec rake steep
+ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [x86_64-linux]
+Steep 2.0.0, RBS 4.0.3 from /tmp/commitkin-gem-20261213-1-rfb2v2/gems/rbs-4.0.3
+/tmp/commitkin-gem-20261213-1-rfb2v2/gems/rbs-4.0.3/lib/rbs_extension.so
+/tmp/commitkin-gem-20261213-1-rfb2v2/gems/rbs-4.0.3/lib/rbs.rb
+Installed RBS archive sha256=5a7bf70e2628549d9a1f44eae447b2cfe55968a9c60cfff52693a4bdcc020e14 build_epoch=315532800
+Non-RBS bundle: f1380f353c8936f1b24f4d03110a0305163b29acb40f79267526b7f1d114220e
+# Type checking files:
+
+Parsed /tmp/commitkin-gem-20261213-1-rfb2v2/gems/rbs-4.0.3/core/array.rbs sha256=bb39f3b3a0d759c01694a5329d9db682bf52c9ca5e73a3a9adf42bc2efa9ce46
+  def sum: (?untyped init) -> untyped
+         | (?untyped init) { (Elem e) -> untyped } -> untyped
+  def to_h: () -> Hash[untyped, untyped]
+          | [T, S] () { (Elem) -> [ T, S ] } -> Hash[T, S]
+....
+
+No type error detected. 🫖
+.
+
+Finished in 6.915270s, 0.1446 runs/s, 0.1446 assertions/s.
+
+1 runs, 1 assertions, 0 failures, 0 errors, 0 skips
+exit=0
+
+=== RBS 4.1.3 / HTTP.rb original ===
+COMMITKIN_BUNDLE {"installed":"0c4474a9751cdc14364bfad0b3e53678323bbdc2c31683b0445932867dbab8c4","dependencies":"43b674478d6ec7aacb6c39164b38fce948f7160e599eb4771433ca62a8bdccf2","artifact":"0c4474a9751cdc14364bfad0b3e53678323bbdc2c31683b0445932867dbab8c4"}
+COMMITKIN_TEST_START
+Run options: --seed 24395
+
+# Running:
+
+bundle exec rake steep
+ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [x86_64-linux]
+Steep 2.0.0, RBS 4.1.3 from /tmp/commitkin-gem-20261213-1-33nxki/gems/rbs-4.1.3
+/tmp/commitkin-gem-20261213-1-33nxki/gems/rbs-4.1.3/lib/rbs_extension.so
+/tmp/commitkin-gem-20261213-1-33nxki/gems/rbs-4.1.3/lib/rbs.rb
+Installed RBS archive sha256=0c4474a9751cdc14364bfad0b3e53678323bbdc2c31683b0445932867dbab8c4 build_epoch=315619200
+Non-RBS bundle: f1380f353c8936f1b24f4d03110a0305163b29acb40f79267526b7f1d114220e
+# Type checking files:
+
+Parsed /tmp/commitkin-gem-20261213-1-33nxki/gems/rbs-4.1.3/core/array.rbs sha256=39a0a5b2940879f9d57cdd7786a101ca30a68ce3aa605db45be13d3f7f0a9ea3
+  def sum: (?untyped init) ?{ (E e) -> untyped } -> untyped # This would be usable if we had `where E < Complex`, etc
+  def to_h: () -> Hash[untyped, untyped]
+          | [K, V] () { (E element) -> Hash::_Pair[K, V] } -> Hash[K, V]
+..F.
+
+lib/http/timeout/per_operation.rb:12:41: [warning] Cannot allow block body have type `::Array[::Symbol]` because declared as type `::Hash::_Pair[K(1), V(2)]`
+│   ::Array[::Symbol] <: ::Hash::_Pair[K(1), V(2)]
+│     () -> ::Array[::Symbol] <: () -> [K(1), V(2)]
+│       ::Array[::Symbol] <: [K(1), V(2)]
+│
+│ Diagnostic ID: Ruby::BlockBodyTypeMismatch
+│
+└       KEYS = %i[read write connect].to_h { |k| [k, :"#{k}_timeout"] }.freeze
+                                           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+
+Detected 1 problem from 1 file
+F
+
+Finished in 6.953384s, 0.1438 runs/s, 0.1438 assertions/s.
+
+  1) Failure:
+HTTPTypeCheckTest#test_timeout_mapping [demo/type_check_test.rb:11]:
+lib/http/timeout/per_operation.rb:12:41: [warning] Cannot allow block body have type `::Array[::Symbol]` because declared as type `::Hash::_Pair[K(1), V(2)]`
+
+
+1 runs, 1 assertions, 1 failures, 0 errors, 0 skips
+exit=1
+
+=== RBS 4.1.3 / HTTP.rb fixed ===
+COMMITKIN_BUNDLE {"installed":"0c4474a9751cdc14364bfad0b3e53678323bbdc2c31683b0445932867dbab8c4","dependencies":"43b674478d6ec7aacb6c39164b38fce948f7160e599eb4771433ca62a8bdccf2","artifact":"0c4474a9751cdc14364bfad0b3e53678323bbdc2c31683b0445932867dbab8c4"}
+COMMITKIN_TEST_START
+Run options: --seed 35827
+
+# Running:
+
+bundle exec rake steep
+ruby 3.4.8 (2025-12-17 revision 995b59f666) +PRISM [x86_64-linux]
+Steep 2.0.0, RBS 4.1.3 from /tmp/commitkin-gem-20261213-1-5viryg/gems/rbs-4.1.3
+/tmp/commitkin-gem-20261213-1-5viryg/gems/rbs-4.1.3/lib/rbs_extension.so
+/tmp/commitkin-gem-20261213-1-5viryg/gems/rbs-4.1.3/lib/rbs.rb
+Installed RBS archive sha256=0c4474a9751cdc14364bfad0b3e53678323bbdc2c31683b0445932867dbab8c4 build_epoch=315619200
+Non-RBS bundle: f1380f353c8936f1b24f4d03110a0305163b29acb40f79267526b7f1d114220e
+# Type checking files:
+
+Parsed /tmp/commitkin-gem-20261213-1-5viryg/gems/rbs-4.1.3/core/array.rbs sha256=39a0a5b2940879f9d57cdd7786a101ca30a68ce3aa605db45be13d3f7f0a9ea3
+  def sum: (?untyped init) ?{ (E e) -> untyped } -> untyped # This would be usable if we had `where E < Complex`, etc
+  def to_h: () -> Hash[untyped, untyped]
+          | [K, V] () { (E element) -> Hash::_Pair[K, V] } -> Hash[K, V]
+....
+
+No type error detected. 🫖
+.
+
+Finished in 6.629203s, 0.1508 runs/s, 0.1508 assertions/s.
+
+1 runs, 1 assertions, 0 failures, 0 errors, 0 skips
+exit=0
