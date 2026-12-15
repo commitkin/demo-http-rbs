@@ -47,7 +47,7 @@ jobs:
       COMMITKIN_RUBYGEMS_POSTGRES: ""
       COMMITKIN_RUBYGEMS_SETUP: ""
       COMMITKIN_RUBYGEMS_BUILD_SETUP: ""
-      COMMITKIN_BINARY_SHA256: 0accea92adf72b7af9e8e5aeb730fbad86e4e63132eae56aa07f83d7d604424b
+      COMMITKIN_BINARY_SHA256: dfabe0bb8e047bace9502256c53a85b44569145f65c52b1cec4f3a63148eeee9
     steps:
       - name: Run downstream tests
         shell: bash
